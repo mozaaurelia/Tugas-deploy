@@ -217,9 +217,8 @@ body {
     background-color: #C7A78C;
     padding: 30px;
     border-radius: 10%;
-    
-    /* efek geerak ketika di pencet */
 }
+
 .skill-icons :hover{
     transform : scale(1.1);
 }
@@ -334,7 +333,6 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    
   }
   
   .illustration {
@@ -344,7 +342,6 @@ body {
 
 /* footer*/
 
-/* Styling untuk footer */
 footer {
     background-color: #C7A78C;
     color: hsl(0, 85%, 13%);
@@ -358,9 +355,211 @@ footer {
     color: hsl(0, 85%, 13%);
 }
 
-
 .footer a:hover,
 .footer a:active {
     color: #fff;
     border-bottom: 3px solid hsl(0, 85%, 13%)
+}
+
+
+/* =========================================================
+   Motion layer — entrance, hover and scroll-reveal animations
+   Everything below is additive: no existing colors, sizes,
+   spacing, or text styles above are modified.
+   ========================================================= */
+
+/* --- Page-load entrance --- */
+
+@keyframes navSlideIn {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowBreathe {
+    0%, 100% { text-shadow: 0 0 25px #fff; }
+    50%      { text-shadow: 0 0 38px rgba(255, 255, 255, 0.7); }
+}
+
+header {
+    animation: navSlideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transition: box-shadow 0.4s ease;
+}
+
+header.scrolled .nav {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.hero {
+    animation: heroFadeUp 1s ease both;
+}
+
+.hero h1,
+.hero h2 {
+    animation: glowBreathe 4s ease-in-out infinite;
+}
+
+/* --- Scroll-triggered reveal (paired with script.js IntersectionObserver) --- */
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Nav link underline (replaces the instant hover snap with a slide-in) --- */
+
+.nav a {
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background-color: hsl(0, 85%, 13%);
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav a:hover,
+.nav a:active {
+    border-bottom: none;
+}
+
+.nav a:hover::after,
+.nav a:active::after {
+    width: 100%;
+}
+
+.nav ul a i {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav ul a:hover i {
+    transform: translateY(-3px) scale(1.15);
+}
+
+/* --- Buttons --- */
+
+.btn {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* --- About photo --- */
+
+.about-card img {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-card img:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+/* --- Skill icons --- */
+
+.skill-icons img,
+.skill-iconss img {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.35s ease;
+}
+
+.skill-icons img:hover,
+.skill-iconss img:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Project cards --- */
+
+.project-card {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.25);
+}
+
+.project-image {
+    overflow: hidden;
+}
+
+.project-image img {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.08);
+}
+
+/* --- Contact form --- */
+
+.input-box,
+.textarea-box {
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.input-box:focus,
+.textarea-box:focus {
+    box-shadow: 0 0 0 3px rgba(199, 167, 140, 0.5);
+}
+
+/* --- Footer social icons --- */
+
+.footer a i {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer a:hover i {
+    transform: translateY(-3px) scale(1.15);
+}
+
+/* --- Accessibility: visible keyboard focus --- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* --- Respect reduced-motion preference --- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
 }
